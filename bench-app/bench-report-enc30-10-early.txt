@@ -1,0 +1,29 @@
+ZD1 Bench v1.0
+date: 2026-12-13 01:48:28
+device: TT01 / Android 8.0.0 / SDK 26 / armeabi-v7a
+sample: /storage/emulated/0/Android/data/com.hakurei.zd1bench/files/sample_clear.ts (10803984 bytes)
+mode: enc30
+runs: 2 (+1 warmup)
+warmup: speed=2.298x content=4.74s steady=2.06s decoded=286
+
+== aggregate ==
+content: 9.48 s
+steady elapsed: 4.74 s
+speed: 1.997 x
+decoded: 572
+rendered: 171
+skipped(intentional): 171
+encoded: 171
+dropped: 230
+gl avg: 4.425 ms/frame
+encode avg: 2.328 ms/frame
+mux avg: 0.000 ms/frame
+temp max: -1.0 C
+cpu max: 53.4 %
+mem max: 38.3 MB
+result: PASS (>=1.2x)
+
+== per run ==
+ 1: speed=2.087x content=4.74s steady=2.27s decoded=286 rendered=87 skipped=87 encoded=87 dropped=112 gl=4.31ms enc=2.43ms temp=-1.0C
+ 2: speed=1.915x content=4.74s steady=2.47s decoded=286 rendered=84 skipped=84 encoded=84 dropped=118 gl=4.54ms enc=2.22ms temp=-1.0C
+DONE

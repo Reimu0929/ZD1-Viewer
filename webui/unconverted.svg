@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#151b26"/>
+      <stop offset="1" stop-color="#0d1119"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="180" fill="url(#bg)"/>
+  <rect x="1" y="1" width="318" height="178" rx="10" fill="none" stroke="#293344"/>
+  <rect x="112" y="38" width="96" height="64" rx="8" fill="none" stroke="#56647a" stroke-width="3"/>
+  <path d="M136 38 L160 18 L184 38" fill="none" stroke="#56647a" stroke-width="3" stroke-linecap="round"/>
+  <path d="M150 60 L176 78 L150 96 Z" fill="#4d8dff" opacity="0.85"/>
+  <text x="160" y="130" text-anchor="middle" fill="#edf2fa" font-family="system-ui,sans-serif" font-size="20" font-weight="700">変換前</text>
+  <text x="160" y="152" text-anchor="middle" fill="#96a3b8" font-family="system-ui,sans-serif" font-size="12">Recorded TS</text>
+</svg>

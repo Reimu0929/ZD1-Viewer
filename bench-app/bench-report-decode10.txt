@@ -1,0 +1,35 @@
+ZD1 Bench v1.0
+date: 2026-12-13 02:11:04
+device: TT01 / Android 8.0.0 / SDK 26 / armeabi-v7a
+sample: /storage/emulated/0/Android/data/com.hakurei.zd1bench/files/sample_clear.ts (10803984 bytes)
+mode: decode (capacity, unthrottled)
+runs: 2 (+1 warmup)
+warmup: speed=2.775x content=4.74s steady=1.71s decoded=286
+
+== aggregate ==
+content: 9.48 s
+steady elapsed: 3.94 s
+speed: 2.406 x
+decoded: 572
+rendered: 564
+skipped(intentional): 0
+encoded: 0
+dropped: 8
+input capacity: 143.18 fps (target 59.94)
+callbacks: 564 / decoded 572
+gl avg: 1.183 ms/frame
+  updateTexImage avg: 0.991 ms
+  eglSwapBuffers avg: 0.000 ms
+  decoder.releaseOutputBuffer avg: 0.517 ms
+encode avg: 0.000 ms/frame
+mux avg: 0.000 ms/frame
+temp max: -1.0 C
+cpu max: 53.7 %
+mem max: 37.3 MB
+result: PASS (capacity >=1.2x)
+note: capacity mode runs the file unthrottled; dropped frames at the input are expected.
+
+== per run ==
+ 1: speed=2.173x content=4.74s steady=2.18s decoded=286 rendered=280 skipped=0 encoded=0 dropped=6 gl=1.34ms enc=0.00ms temp=-1.0C
+ 2: speed=2.694x content=4.74s steady=1.76s decoded=286 rendered=284 skipped=0 encoded=0 dropped=2 gl=1.03ms enc=0.00ms temp=-1.0C
+DONE

@@ -1,0 +1,179 @@
+
+=== DEVICE ===
+model=TT01
+manufacturer=HUAWEI
+device=TT01
+android=8.0.0 sdk=26
+abi=[armeabi-v7a, armeabi]
+cores=4
+uptime=12804s
+ram_total=2.81GB ram_avail=1.50GB
+
+=== ROOT ===
+/system/bin/su exists=false
+/system/xbin/su exists=false
+/sbin/su exists=false
+/su/bin/su exists=false
+su exec failed: java.io.IOException: Cannot run program "su": error=13, Permission denied
+
+=== USB ===
+device_count=2
+usb /dev/bus/usb/001/002 vid=054c pid=04b2 class=0/0/0 ifaces=1 permission=true
+  manufacturer=Sony
+  product=CECH-ZD1 J
+  iface[0] id=0 alt=0 class=255/0/0 endpoints=4
+    ep[0] addr=0x81 dir=IN type=2 maxPacket=512 interval=0
+    ep[1] addr=0x02 dir=OUT type=2 maxPacket=512 interval=0
+    ep[2] addr=0x83 dir=IN type=3 maxPacket=64 interval=1
+    ep[3] addr=0x84 dir=IN type=2 maxPacket=512 interval=0
+usb /dev/bus/usb/005/002 vid=0bda pid=b761 class=224/1/1 ifaces=7 permission=false
+  manufacturer=Realtek
+  product=Bluetooth Radio
+  serial=00e04c000001
+  iface[0] id=0 alt=0 class=224/1/1 endpoints=3
+    ep[0] addr=0x81 dir=IN type=3 maxPacket=16 interval=1
+    ep[1] addr=0x02 dir=OUT type=2 maxPacket=64 interval=0
+    ep[2] addr=0x82 dir=IN type=2 maxPacket=64 interval=0
+  iface[1] id=1 alt=0 class=224/1/1 endpoints=2
+    ep[0] addr=0x03 dir=OUT type=1 maxPacket=0 interval=1
+    ep[1] addr=0x83 dir=IN type=1 maxPacket=0 interval=1
+  iface[2] id=1 alt=1 class=224/1/1 endpoints=2
+    ep[0] addr=0x03 dir=OUT type=1 maxPacket=9 interval=1
+    ep[1] addr=0x83 dir=IN type=1 maxPacket=9 interval=1
+  iface[3] id=1 alt=2 class=224/1/1 endpoints=2
+    ep[0] addr=0x03 dir=OUT type=1 maxPacket=17 interval=1
+    ep[1] addr=0x83 dir=IN type=1 maxPacket=17 interval=1
+  iface[4] id=1 alt=3 class=224/1/1 endpoints=2
+    ep[0] addr=0x03 dir=OUT type=1 maxPacket=25 interval=1
+    ep[1] addr=0x83 dir=IN type=1 maxPacket=25 interval=1
+  iface[5] id=1 alt=4 class=224/1/1 endpoints=2
+    ep[0] addr=0x03 dir=OUT type=1 maxPacket=33 interval=1
+    ep[1] addr=0x83 dir=IN type=1 maxPacket=33 interval=1
+  iface[6] id=1 alt=5 class=224/1/1 endpoints=2
+    ep[0] addr=0x03 dir=OUT type=1 maxPacket=49 interval=1
+    ep[1] addr=0x83 dir=IN type=1 maxPacket=49 interval=1
+TARGET FOUND /dev/bus/usb/001/002 permission=true
+openDevice OK
+claimInterface(0, force=true)=true
+
+=== CODECS ===
+MPEG2 decoder: OMX.hisi.video.decoder.mpeg2
+  type=video/mpeg2 hwGuess=true
+  size 1920x1080=false 1440x1080=false 1280x720=true
+  widths=[128, 1920]
+  heights=[128, 1072]
+  bitrate=[1, 83886080]
+  fps@720p=[12.0, 60.0]
+  profiles=0/0, 0/1, 0/2, 0/3, 1/0, 1/1, 1/2, 1/3
+MPEG2 decoder: OMX.hisi.video.decoder.mpeg2.secure
+  type=video/mpeg2 hwGuess=true
+  size 1920x1080=false 1440x1080=false 1280x720=true
+  widths=[128, 1920]
+  heights=[128, 1072]
+  bitrate=[1, 83886080]
+  fps@720p=[12.0, 60.0]
+  profiles=0/0, 0/1, 0/2, 0/3, 1/0, 1/1, 1/2, 1/3
+AVC encoder: OMX.hisi.video.encoder.avc
+  type=video/avc hwGuess=true
+  size 1920x1080=true 1440x1080=true 1280x720=true
+  widths=[176, 1920]
+  heights=[144, 1088]
+  bitrate=[32768, 50000000]
+  fps@720p=[0.0275, 68.0]
+  profiles=1/1, 1/32, 1/64, 1/256, 1/512, 1/1024, 1/4096, 2/1
+AVC encoder: OMX.google.h264.encoder
+  type=video/avc hwGuess=false
+  size 1920x1080=true 1440x1080=true 1280x720=true
+  widths=[16, 1920]
+  heights=[16, 1088]
+  bitrate=[1, 12000000]
+  fps@720p=[2.777777777777778E-4, 68.0]
+  profiles=1/1, 1/2, 1/4, 1/8, 1/16, 1/32, 1/64, 1/128
+mpeg2_decoder_count=2
+avc_encoder_count=2
+MPEG2 decoder instantiate/configure/start: PASS (OMX.hisi.video.decoder.mpeg2)
+
+=== STORAGE ===
+externalState=mounted
+/data total=11.82GB free=9.09GB
+ext[0]=/storage/emulated/0/Android/data/com.hakurei.zd1diag/files
+  total=11.82GB free=9.09GB
+  writeTest=true
+mount=/storage/emulated read=false write=false
+mount=/storage/self read=false write=false
+
+=== NETWORK ===
+wlan0 192.168.0.250
+
+=== END ===
+
+=== COAXD TEST ===
+starting...
+coaxd started; usb=/data/user/0/com.hakurei.zd1diag/files/coaxd/usb.sock http=127.0.0.1:40772 alive=true
+attach: {"ok":true,"location":"android:054c:04b2"}
+version: {
+  "version": "0.1.5",
+  "started": "2026-12-12T06:17:26Z",
+  "arch": "arm"
+}
+
+tuners: [
+  {
+    "name": "cech-zd1j:uandroid-054c-04b2",
+    "naming": "location",
+    "stable": false,
+    "backend": "cech-zd1j",
+    "description": "Sony CECH-ZD1 J (MB86H47A + DiB8096)",
+    "location": "android:054c:04b2",
+    "deliveries": [
+      "ISDB-T"
+    ],
+    "open": true,
+    "probed": true,
+    "tuners": [
+      {
+        "id": "cech-zd1j:uandroid-054c-04b2:0",
+        "index": 0,
+        "name": "DiB8096",
+        "deliveries": [
+          "ISDB-T"
+        ],
+        "leased": false
+      }
+    ]
+  }
+]
+
+cards: [
+  {
+    "id": "Sony CECH-ZD1 J Smart Card Reader (ID: 6F456DC0541C4EBF)",
+    "reader": "Sony CECH-ZD1 J Smart Card Reader (ID: 6F456DC0541C4EBF)",
+    "backend": "",
+    "board": ""
+  }
+]
+
+card Sony CECH-ZD1 J Smart Card Reader (ID: 6F456DC0541C4EBF): {
+  "id": "Sony CECH-ZD1 J Smart Card Reader (ID: 6F456DC0541C4EBF)",
+  "reader": "Sony CECH-ZD1 J Smart Card Reader (ID: 6F456DC0541C4EBF)",
+  "backend": "",
+  "board": "",
+  "present": true
+}
+
+card Sony CECH-ZD1 J Smart Card Reader (ID: 6F456DC0541C4EBF) APDU: {
+  "atr": "3B F0 12 00 FF 91 81 B1 7C 45 1F 03 99",
+  "exchanges": [
+    {
+      "command": "90 30 00 00 00",
+      "response": "00 39 00 00 21 00 00 05 00 07 78 34 92 35 01 50 36 31 04 66 4B 17 EA 5C 32 DF 9C F5 C4 C3 6C 1B EC 99 39 21 68 9D 4B B7 B7 4E 40 84 0D 2E 7D 98 FE 27 19 99 19 69 09 11 01 02 01 90 00",
+      "status": "90 00"
+    }
+  ]
+}
+
+
+freq=521142857 stream bytes=10908888 syncBytes=98693 saved=/storage/emulated/0/Android/data/com.hakurei.zd1diag/files/sample_capture.ts
+
+
+

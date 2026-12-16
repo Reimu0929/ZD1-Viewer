@@ -1,0 +1,38 @@
+ZD1 Bench v1.0
+date: 2026-12-13 01:53:29
+device: TT01 / Android 8.0.0 / SDK 26 / armeabi-v7a
+sample: /storage/emulated/0/Android/data/com.hakurei.zd1bench/files/sample_clear.ts (10803984 bytes)
+mode: enc15_rt (real-time paced)
+output: 1280x720 @ 15fps
+runs: 2 (+1 warmup)
+warmup: speed=0.929x content=4.74s steady=5.10s decoded=286
+
+== aggregate ==
+content: 9.48 s
+steady elapsed: 10.19 s
+speed: 0.930 x
+decoded: 572
+rendered: 117
+skipped(intentional): 348
+encoded: 117
+dropped: 107
+input capacity: 45.64 fps (target 59.94)
+output capacity: 11.48 fps (target 15.00)
+output fps (content): 12.35 fps (expected 142 frames)
+callbacks: 465 / decoded 572
+gl avg: 4.096 ms/frame
+  updateTexImage avg: 1.063 ms
+  eglSwapBuffers avg: 2.490 ms
+  decoder.releaseOutputBuffer avg: 0.919 ms
+encode avg: 4.239 ms/frame
+mux avg: 0.000 ms/frame
+temp max: -1.0 C
+cpu max: 42.5 %
+mem max: 36.3 MB
+result: FAIL
+note: real-time mode paces input by PTS; dropped frames must be zero.
+
+== per run ==
+ 1: speed=0.931x content=4.74s steady=5.09s decoded=286 rendered=59 skipped=177 encoded=59 dropped=50 gl=4.27ms enc=3.89ms temp=-1.0C
+ 2: speed=0.929x content=4.74s steady=5.10s decoded=286 rendered=58 skipped=171 encoded=58 dropped=57 gl=3.92ms enc=4.59ms temp=-1.0C
+DONE

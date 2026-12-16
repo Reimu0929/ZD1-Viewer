@@ -1,0 +1,38 @@
+ZD1 Bench v1.0
+date: 2026-12-13 12:04:42
+device: TT01 / Android 8.0.0 / SDK 26 / armeabi-v7a
+sample: /storage/emulated/0/Android/data/com.hakurei.zd1bench/files/sample_clear.ts (10803984 bytes)
+mode: hr30_540 (reader hybrid Surface->GL->ImageReader->ByteBuffer, capacity)
+output: 960x540 @ 30fps
+runs: 2 (+1 warmup)
+warmup: speed=0.968x content=4.74s steady=4.89s decoded=286
+
+== aggregate ==
+content: 9.48 s
+steady elapsed: 9.79 s
+speed: 0.968 x
+decoded: 572
+rendered: 251
+skipped(intentional): 251
+encoded: 232
+dropped: 89
+input capacity: 58.44 fps (target 59.94)
+output capacity (wall): 23.70 fps (target 30.00)
+output fps (content timeline): 24.48 fps (expected 284 frames)
+image acquire avg: 0.209 ms/frame
+rgba->nv12 avg: 5.913 ms/frame
+image close avg: 0.215 ms/frame
+eglSwapBuffers avg: 2.399 ms/frame
+encode input drops: 0
+encode avg: 3.596 ms/frame
+mux avg: 0.000 ms/frame
+temp max: -1.0 C
+cpu max: 179.1 %
+mem max: 88.4 MB
+result: FAIL
+note: reader hybrid: Surface decode -> GL 720p -> ImageReader -> NV12 -> encoder ByteBuffer.
+
+== per run ==
+ 1: speed=0.964x content=4.74s steady=4.92s decoded=286 rendered=125 skipped=125 encoded=117 dropped=44 gl=0.00ms enc=3.56ms temp=-1.0C
+ 2: speed=0.973x content=4.74s steady=4.87s decoded=286 rendered=126 skipped=126 encoded=115 dropped=45 gl=0.00ms enc=3.63ms temp=-1.0C
+DONE

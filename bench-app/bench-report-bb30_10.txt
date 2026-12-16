@@ -1,0 +1,34 @@
+ZD1 Bench v1.0
+date: 2026-12-13 11:49:04
+device: TT01 / Android 8.0.0 / SDK 26 / armeabi-v7a
+sample: /storage/emulated/0/Android/data/com.hakurei.zd1bench/files/sample_clear.ts (10803984 bytes)
+mode: bb30_rt (ByteBuffer, real-time paced)
+output: 1280x720 @ 30fps
+runs: 2 (+1 warmup)
+warmup: speed=0.935x content=4.74s steady=5.07s decoded=286
+
+== aggregate ==
+content: 9.48 s
+steady elapsed: 9.68 s
+speed: 0.979 x
+decoded: 572
+rendered: 286
+skipped(intentional): 286
+encoded: 286
+dropped: 0
+input capacity: 59.11 fps (target 59.94)
+output capacity (wall): 29.55 fps (target 30.00)
+output fps (content timeline): 30.18 fps (expected 284 frames)
+yuv scale avg: 2.336 ms/frame
+encode avg: 0.799 ms/frame
+mux avg: 0.000 ms/frame
+temp max: -1.0 C
+cpu max: 31.5 %
+mem max: 18.5 MB
+result: FAIL
+note: ByteBuffer path: decoder YUV -> CPU scale -> encoder ByteBuffer, no Surface.
+
+== per run ==
+ 1: speed=0.966x content=4.74s steady=4.90s decoded=286 rendered=143 skipped=143 encoded=143 dropped=0 gl=0.00ms enc=0.85ms temp=-1.0C
+ 2: speed=0.993x content=4.74s steady=4.77s decoded=286 rendered=143 skipped=143 encoded=143 dropped=0 gl=0.00ms enc=0.75ms temp=-1.0C
+DONE

@@ -1,0 +1,13 @@
+{
+  "name": "ZD1 Recorder",
+  "short_name": "ZD1",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f141c",
+  "theme_color": "#111827",
+  "lang": "ja",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

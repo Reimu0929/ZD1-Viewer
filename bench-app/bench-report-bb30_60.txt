@@ -1,0 +1,44 @@
+ZD1 Bench v1.0
+date: 2026-12-13 11:51:10
+device: TT01 / Android 8.0.0 / SDK 26 / armeabi-v7a
+sample: /storage/emulated/0/Android/data/com.hakurei.zd1bench/files/sample_clear.ts (10803984 bytes)
+mode: bb30_rt (ByteBuffer, real-time paced)
+output: 1280x720 @ 30fps
+runs: 12 (+1 warmup)
+warmup: speed=0.947x content=4.74s steady=5.00s decoded=286
+
+== aggregate ==
+content: 56.86 s
+steady elapsed: 58.69 s
+speed: 0.969 x
+decoded: 3432
+rendered: 1716
+skipped(intentional): 1716
+encoded: 1716
+dropped: 0
+input capacity: 58.48 fps (target 59.94)
+output capacity (wall): 29.24 fps (target 30.00)
+output fps (content timeline): 30.18 fps (expected 1706 frames)
+yuv scale avg: 2.332 ms/frame
+encode avg: 0.808 ms/frame
+mux avg: 0.000 ms/frame
+temp max: -1.0 C
+cpu max: 32.3 %
+mem max: 18.5 MB
+result: FAIL
+note: ByteBuffer path: decoder YUV -> CPU scale -> encoder ByteBuffer, no Surface.
+
+== per run ==
+ 1: speed=0.938x content=4.74s steady=5.05s decoded=286 rendered=143 skipped=143 encoded=143 dropped=0 gl=0.00ms enc=0.79ms temp=-1.0C
+ 2: speed=0.971x content=4.74s steady=4.88s decoded=286 rendered=143 skipped=143 encoded=143 dropped=0 gl=0.00ms enc=0.76ms temp=-1.0C
+ 3: speed=0.944x content=4.74s steady=5.02s decoded=286 rendered=143 skipped=143 encoded=143 dropped=0 gl=0.00ms enc=0.80ms temp=-1.0C
+ 4: speed=0.951x content=4.74s steady=4.98s decoded=286 rendered=143 skipped=143 encoded=143 dropped=0 gl=0.00ms enc=0.94ms temp=-1.0C
+ 5: speed=0.967x content=4.74s steady=4.90s decoded=286 rendered=143 skipped=143 encoded=143 dropped=0 gl=0.00ms enc=0.75ms temp=-1.0C
+ 6: speed=0.972x content=4.74s steady=4.88s decoded=286 rendered=143 skipped=143 encoded=143 dropped=0 gl=0.00ms enc=0.72ms temp=-1.0C
+ 7: speed=0.999x content=4.74s steady=4.74s decoded=286 rendered=143 skipped=143 encoded=143 dropped=0 gl=0.00ms enc=0.66ms temp=-1.0C
+ 8: speed=0.993x content=4.74s steady=4.77s decoded=286 rendered=143 skipped=143 encoded=143 dropped=0 gl=0.00ms enc=0.85ms temp=-1.0C
+ 9: speed=0.977x content=4.74s steady=4.85s decoded=286 rendered=143 skipped=143 encoded=143 dropped=0 gl=0.00ms enc=0.92ms temp=-1.0C
+10: speed=0.998x content=4.74s steady=4.75s decoded=286 rendered=143 skipped=143 encoded=143 dropped=0 gl=0.00ms enc=0.88ms temp=-1.0C
+11: speed=0.934x content=4.74s steady=5.07s decoded=286 rendered=143 skipped=143 encoded=143 dropped=0 gl=0.00ms enc=0.93ms temp=-1.0C
+12: speed=0.989x content=4.74s steady=4.79s decoded=286 rendered=143 skipped=143 encoded=143 dropped=0 gl=0.00ms enc=0.68ms temp=-1.0C
+DONE

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ZD1 Recorder</title>
+<meta name="theme-color" content="#111827">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ZD1">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="netBanner" class="net-banner" hidden>
+  <span id="netBannerText">サーバーに接続できません</span>
+  <button id="netRetry" type="button">再接続</button>
+</div>
+<div id="login" class="login-wrap" hidden>
+  <form id="loginForm" class="card login">
+    <img src="icon.svg" alt="" class="logo">
+    <h1>ZD1 Recorder</h1>
+    <p class="muted">TT01で動作する録画サーバーです。パスワードを入力してください。</p>
+    <label for="password">パスワード</label>
+    <input id="password" type="password" autocomplete="current-password" required>
+    <button class="primary" type="submit">ログイン</button>
+    <p id="loginError" class="error" role="alert"></p>
+    <p class="muted login-help">
+      接続できない場合:
+      <a href="https://s9408602.tailcbb149.ts.net/">ポートなしURL</a>
+      ／ <a href="zd1-ca.cer">CA証明書</a>
+    </p>
+    <p class="muted login-help">
+      Chrome iOSはローカルCAを使えない場合があります。Safari/PWAか、公開証明書のポートなしURLを使用してください。
+    </p>
+  </form>
+</div>
+
+<div id="app" hidden>
+  <header>
+    <img src="icon.svg" alt="" class="logo">
+    <h1>ZD1 Recorder <small id="appVersion" class="app-version">v29</small></h1>
+    <span id="statusChip" class="chip"><i class="dot"></i><span id="statusText">接続中</span></span>
+    <button id="logout" class="ghost" type="button">ログアウト</button>
+  </header>
+
+  <main>
+    <section class="card wide" id="epgCard">
+      <div class="section-head">
+        <h2>番組表</h2>
+        <div class="epg-controls">
+          <select id="epgService" aria-label="チャンネル"></select>
+          <input id="epgDate" type="date" aria-label="日付">
+          <button id="epgToggleAll" class="ghost small" type="button">全展開</button>
+          <button id="epgRefresh" class="ghost small" type="button">EPG更新</button>
+        </div>
+      </div>
+      <p id="epgStatus" class="muted">番組表を読み込んでいます…</p>
+      <div id="epgScroll" class="epg-scroll" hidden>
+        <div id="epgGrid" class="epg-grid"></div>
+      </div>
+      <p id="epgEmpty" class="muted" hidden>この日の番組表はありません。「EPG更新」で取得してください。</p>
+    </section>
+
+    <section class="card wide">
+      <div class="section-head">
+        <h2>録画一覧</h2>
+        <button id="reload" class="ghost small" type="button">更新</button>
+      </div>
+      <p id="recordingEmpty" class="muted" hidden>録画はまだありません。</p>
+      <ul id="recordingList" class="recordings"></ul>
+    </section>
+
+    <section id="playerCard" class="card wide" hidden>
+      <div class="section-head">
+        <h2 id="playerTitle">再生</h2>
+        <button id="playerTheater" class="ghost small" type="button">全画面</button>
+        <button id="closePlayer" class="ghost small" type="button">閉じる</button>
+      </div>
+      <div class="player-stage">
+        <video id="player" controls playsinline preload="metadata"></video>
+      </div>
+      <div class="chapters">
+        <div class="section-head">
+          <h3>チャプター</h3>
+          <button id="addChapter" class="ghost small" type="button">現在位置に追加</button>
+        </div>
+        <ul id="chapterList" class="chapter-list"></ul>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>サーバー状態</h2>
+      <dl class="status-grid">
+        <dt>サービス</dt><dd id="stService">-</dd>
+        <dt>チューナー</dt><dd id="stTuner">-</dd>
+        <dt>B-CAS</dt><dd id="stCard">-</dd>
+        <dt>録画</dt><dd id="stRecording">-</dd>
+        <dt>変換</dt><dd id="stTranscode">-</dd>
+        <dt>温度</dt><dd id="stTemp">-</dd>
+        <dt>主サービス</dt><dd id="stDefaultService">-</dd>
+        <dt>番組表</dt><dd id="stEpg">-</dd>
+        <dt>パスワード</dt><dd id="stPassword">-</dd>
+      </dl>
+      <div id="transcodeDetail" class="transcode-detail" hidden>
+        <div class="bar"><i id="transcodeBar"></i></div>
+        <div class="meta"><span id="transcodeText">-</span><span id="transcodePct">-</span></div>
+        <div class="meta"><span id="transcodeStats">-</span></div>
+      </div>
+      <div id="externalTranscodeDetail" class="transcode-detail" hidden>
+        <div class="bar"><i id="externalTranscodeBar"></i></div>
+        <div class="meta"><span id="externalTranscodeText">-</span><span id="externalTranscodePct">-</span></div>
+        <div class="meta"><span id="externalTranscodeStats">-</span></div>
+      </div>
+      <div class="storage">
+        <div class="bar"><i id="storageBar"></i></div>
+        <div class="meta"><span id="storageText">-</span><span id="storagePct">-</span></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>予約</h2>
+      <ul id="reservationList" class="reservations"></ul>
+      <p id="reservationEmpty" class="muted">予約はありません。</p>
+    </section>
+
+    <section class="card">
+      <h2>アカウント</h2>
+      <label for="currentPassword">現在のパスワード</label>
+      <input id="currentPassword" type="password" autocomplete="current-password">
+      <label for="newPassword">新しいパスワード（12文字以上）</label>
+      <input id="newPassword" type="password" autocomplete="new-password">
+      <div class="row" style="margin-top:10px">
+        <button id="changePassword" class="primary" type="button">パスワード変更</button>
+      </div>
+      <p class="muted" style="margin-top:8px">変更すると全セッションが失効します。再ログインしてください。</p>
+      <div class="row" style="margin-top:10px;align-items:center">
+        <span class="muted">アプリ <strong id="appVersionText">v29</strong></span>
+        <button id="forceUpdate" class="ghost small" type="button">最新版に更新</button>
+      </div>
+    </section>
+
+    <section class="card wide">
+      <h2>サーバーログ</h2>
+      <pre id="log" class="log" aria-live="polite"></pre>
+    </section>
+  </main>
+</div>
+
+<dialog id="confirmDialog">
+  <h3 id="confirmTitle"></h3>
+  <p id="confirmMessage"></p>
+  <div class="row">
+    <button id="confirmNo" type="button">キャンセル</button>
+    <button id="confirmYes" class="primary" type="button">OK</button>
+  </div>
+</dialog>
+
+<dialog id="programDialog">
+  <h3 id="programTitle"></h3>
+  <p id="programWhen" class="muted"></p>
+  <p id="programGenre" class="muted"></p>
+  <p id="programDescription"></p>
+  <p id="programNote" class="note" hidden></p>
+  <div class="row">
+    <button id="programClose" type="button">閉じる</button>
+    <button id="programReserve" class="primary" type="button">予約する</button>
+  </div>
+</dialog>
+
+<dialog id="downloadDialog">
+  <h3>ダウンロード <small id="downloadVersion" class="muted"></small></h3>
+  <p id="downloadNote" class="muted"></p>
+  <div class="bar"><i id="downloadBar"></i></div>
+  <div class="meta"><span id="downloadText">待機中</span><span id="downloadPct">0%</span></div>
+  <div class="row">
+    <button id="downloadClose" type="button">閉じる</button>
+    <a id="downloadSafari" class="button-link small" target="_blank" rel="noopener">Safariで開く</a>
+    <button id="downloadStart" class="primary" type="button">共有して保存</button>
+  </div>
+</dialog>
+
+<div id="toast" role="status"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

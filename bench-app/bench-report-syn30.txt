@@ -1,0 +1,37 @@
+ZD1 Bench v1.0
+date: 2026-12-13 02:15:01
+device: TT01 / Android 8.0.0 / SDK 26 / armeabi-v7a
+sample: /storage/emulated/0/Android/data/com.hakurei.zd1bench/files/sample_clear.ts (10803984 bytes)
+mode: syn30 (encoder-only, synthetic frames)
+output: 1280x720 @ 30fps
+runs: 1 (+1 warmup)
+warmup: speed=0.000x content=0.00s steady=0.00s decoded=0
+
+== aggregate ==
+content: 5.00 s
+steady elapsed: 5.00 s
+speed: 1.000 x
+decoded: 0
+rendered: 150
+skipped(intentional): 0
+encoded: 102
+dropped: 48
+input capacity: 30.00 fps (target 30.00)
+output capacity: 20.40 fps (target 30.00)
+output fps (content): 20.40 fps (expected 150 frames)
+callbacks: 150 / decoded 0
+gl avg: 0.000 ms/frame
+  updateTexImage avg: 0.000 ms
+  eglSwapBuffers avg: 0.000 ms
+  decoder.releaseOutputBuffer avg: 0.000 ms
+encode avg: 0.000 ms/frame
+mux avg: 0.000 ms/frame
+temp max: -1.0 C
+cpu max: 11.9 %
+mem max: 12.8 MB
+result: FAIL
+note: encoder-only synthetic frames; no decoder or input stream.
+
+== per run ==
+ 1: speed=1.000x content=5.00s steady=5.00s decoded=0 rendered=150 skipped=0 encoded=102 dropped=48 gl=0.00ms enc=0.00ms temp=-1.0C
+DONE
